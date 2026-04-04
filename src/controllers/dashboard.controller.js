@@ -2,7 +2,6 @@ import { FinancialRecord } from "../models/financialRecord.model.js"
 import { ApiResponse } from "../utils/ApiResponse.js"
 import { asyncHandler } from "../utils/asyncHandler.js"
 
-// Basic summary — all roles
 export const getSummary = asyncHandler(async (req, res) => {
   const summary = await FinancialRecord.aggregate([
     {
@@ -14,7 +13,6 @@ export const getSummary = asyncHandler(async (req, res) => {
     },
   ])
 
-  // format result
   let totalIncome = 0
   let totalExpense = 0
   let incomeCount = 0
@@ -46,7 +44,6 @@ export const getSummary = asyncHandler(async (req, res) => {
   )
 })
 
-// Monthly trends — analyst + admin
 export const getTrends = asyncHandler(async (req, res) => {
   const trends = await FinancialRecord.aggregate([
     {
@@ -83,7 +80,6 @@ export const getTrends = asyncHandler(async (req, res) => {
     },
   ])
 
-  // format result
   const formatted = trends.map((item) => {
     const income = item.data.find((d) => d.type === "INCOME")
     const expense = item.data.find((d) => d.type === "EXPENSE")
@@ -102,7 +98,6 @@ export const getTrends = asyncHandler(async (req, res) => {
     .json(new ApiResponse(200, formatted, "Trends fetched successfully"))
 })
 
-// Category breakdown — analyst + admin
 export const getCategoryBreakdown = asyncHandler(async (req, res) => {
   const categories = await FinancialRecord.aggregate([
     {
@@ -137,7 +132,6 @@ export const getCategoryBreakdown = asyncHandler(async (req, res) => {
     )
 })
 
-// Recent activity — all roles
 export const getRecentActivity = asyncHandler(async (req, res) => {
   const recent = await FinancialRecord.find()
     .populate("createdBy", "name email")

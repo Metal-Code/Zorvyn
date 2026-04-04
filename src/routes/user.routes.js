@@ -10,7 +10,6 @@ import { authorizeRoles } from "../middleware/role.middleware.js"
 
 const router = Router()
 
-// all routes are admin only
 router.get("/", verifyJWT, authorizeRoles("ADMIN"), getAllUsers)
 router.get("/:id", verifyJWT, authorizeRoles("ADMIN"), getUserById)
 router.patch("/:id/role", verifyJWT, authorizeRoles("ADMIN"), updateUserRole)

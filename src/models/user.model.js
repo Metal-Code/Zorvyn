@@ -34,19 +34,16 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 )
 
-// hash password before saving
 userSchema.pre("save", async function () {
   if (!this.isModified("password")) return
   this.password = await bcrypt.hash(this.password, 10)
 })
 
 
-// compare password method
 userSchema.methods.isPasswordCorrect = async function (password) {
   return await bcrypt.compare(password, this.password)
 }
 
-// generate JWT token method
 userSchema.methods.generateToken = function () {
   return jwt.sign(
     {

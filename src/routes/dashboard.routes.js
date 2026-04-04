@@ -10,7 +10,6 @@ import { authorizeRoles } from "../middleware/role.middleware.js"
 
 const router = Router()
 
-// all roles
 router.get(
   "/summary",
   verifyJWT,
@@ -18,7 +17,6 @@ router.get(
   getSummary
 )
 
-// analyst + admin only
 router.get(
   "/trends",
   verifyJWT,
@@ -26,7 +24,6 @@ router.get(
   getTrends
 )
 
-// analyst + admin only
 router.get(
   "/categories",
   verifyJWT,
@@ -34,7 +31,6 @@ router.get(
   getCategoryBreakdown
 )
 
-// all roles
 router.get(
   "/recent",
   verifyJWT,

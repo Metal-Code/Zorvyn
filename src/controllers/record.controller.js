@@ -3,7 +3,6 @@ import { ApiError } from "../utils/ApiError.js"
 import { ApiResponse } from "../utils/ApiResponse.js"
 import { asyncHandler } from "../utils/asyncHandler.js"
 
-// Create record
 export const createRecord = asyncHandler(async (req, res) => {
   const { amount, type, category, date, notes } = req.body
 
@@ -33,11 +32,9 @@ export const createRecord = asyncHandler(async (req, res) => {
     .json(new ApiResponse(201, record, "Record created successfully"))
 })
 
-// Get all records with filters
 export const getAllRecords = asyncHandler(async (req, res) => {
   const { type, category, startDate, endDate } = req.query
 
-  // build filter object
   const filter = {}
 
   if (type) {
@@ -66,7 +63,6 @@ export const getAllRecords = asyncHandler(async (req, res) => {
     .json(new ApiResponse(200, records, "Records fetched successfully"))
 })
 
-// Get single record
 export const getRecordById = asyncHandler(async (req, res) => {
   const record = await FinancialRecord.findById(req.params.id).populate(
     "createdBy",
@@ -82,7 +78,6 @@ export const getRecordById = asyncHandler(async (req, res) => {
     .json(new ApiResponse(200, record, "Record fetched successfully"))
 })
 
-// Update record
 export const updateRecord = asyncHandler(async (req, res) => {
   const { amount, type, category, date, notes } = req.body
 
@@ -109,7 +104,6 @@ export const updateRecord = asyncHandler(async (req, res) => {
     .json(new ApiResponse(200, record, "Record updated successfully"))
 })
 
-// Delete record
 export const deleteRecord = asyncHandler(async (req, res) => {
   const record = await FinancialRecord.findByIdAndDelete(req.params.id)
 

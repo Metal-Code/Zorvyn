@@ -11,7 +11,6 @@ import { authorizeRoles } from "../middleware/role.middleware.js"
 
 const router = Router()
 
-// create — admin only
 router.post(
   "/",
   verifyJWT,
@@ -19,7 +18,6 @@ router.post(
   createRecord
 )
 
-// get all — all roles
 router.get(
   "/",
   verifyJWT,
@@ -27,7 +25,6 @@ router.get(
   getAllRecords
 )
 
-// get single — all roles
 router.get(
   "/:id",
   verifyJWT,
@@ -35,7 +32,6 @@ router.get(
   getRecordById
 )
 
-// update — admin only
 router.patch(
   "/:id",
   verifyJWT,
@@ -43,7 +39,6 @@ router.patch(
   updateRecord
 )
 
-// delete — admin only
 router.delete(
   "/:id",
   verifyJWT,

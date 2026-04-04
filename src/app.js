@@ -13,7 +13,6 @@
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
-// routes import
 import authRouter from "./routes/auth.routes.js"
 import userRouter from "./routes/user.routes.js"
 import recordRouter from "./routes/record.routes.js"
@@ -40,11 +39,10 @@ app.use(express.static("public"))
 app.use(cookieParser())
 
 
-//routes import
 // import userRouter from './routes/user.routes.js';
 
 
-//routes declaration
+
 // app.use("/api/v1/users", userRouter)
 
 app.use((err, req, res, next) => {
@@ -61,7 +59,6 @@ app.use((err, req, res, next) => {
 
 
 
-// routes declaration
 app.use("/api/v1/auth", authRouter)
 app.use("/api/v1/users", userRouter)
 app.use("/api/v1/records", recordRouter)
