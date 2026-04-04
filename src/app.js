@@ -16,6 +16,8 @@ import cors from 'cors';
 // routes import
 import authRouter from "./routes/auth.routes.js"
 import userRouter from "./routes/user.routes.js"
+import recordRouter from "./routes/record.routes.js"
+import dashboardRouter from "./routes/dashboard.routes.js"
 
 const app = express();
 
@@ -62,5 +64,7 @@ app.use((err, req, res, next) => {
 // routes declaration
 app.use("/api/v1/auth", authRouter)
 app.use("/api/v1/users", userRouter)
+app.use("/api/v1/records", recordRouter)
+app.use("/api/v1/dashboard", dashboardRouter)
 
 export { app }
